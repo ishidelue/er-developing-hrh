@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏仁醫院 急診醫學科｜三年發展藍圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d2c54;
+  --navy-2:#123a6d;
+  --blue:#1a5fa8;
+  --blue-light:#3d85c6;
+  --sky:#e8f1f9;
+  --sky-2:#d3e4f3;
+  --accent:#f0a830;
+  --text:#22303f;
+  --muted:#5b6b7c;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(13,44,84,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC',"Microsoft JhengHei",sans-serif;color:var(--text);background:#f6f9fc;line-height:1.75}
+img{max-width:100%}
+a{color:var(--blue);text-decoration:none}
+
+/* ── Header ── */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(13,44,84,.08)}
+.topbar{background:var(--navy);color:#cfe0f2;font-size:.8rem;padding:.35rem 0}
+.topbar .wrap{display:flex;justify-content:space-between}
+.wrap{max-width:1140px;margin:0 auto;padding:0 1.25rem}
+nav.main{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.25rem;max-width:1140px;margin:0 auto;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:.65rem;flex-shrink:0}
+.logo .mark{width:58px;height:46px;overflow:hidden;flex-shrink:0}
+.logo .mark img{height:46px;width:auto;max-width:none;display:block}
+.logo .name{font-weight:900;color:var(--navy);font-size:1.08rem;letter-spacing:.04em;white-space:nowrap}
+.logo .sub{font-size:.68rem;color:var(--muted);letter-spacing:.14em;white-space:nowrap}
+.navlinks{display:flex;gap:.1rem;flex-wrap:nowrap;white-space:nowrap}
+.navlinks a{padding:.45rem .6rem;border-radius:8px;color:var(--navy);font-weight:500;font-size:.88rem}
+.navlinks a:hover{background:var(--sky)}
+
+/* ── Hero ── */
+.hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 45%,var(--blue) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:480px;height:480px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero::before{content:"";position:absolute;right:60px;bottom:-180px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero .wrap{padding:4.5rem 1.25rem 4rem;position:relative;z-index:1}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:.3rem 1rem;border-radius:999px;font-size:.85rem;letter-spacing:.12em;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:900;letter-spacing:.04em;line-height:1.3}
+.hero h1 .em{color:#9cc7ee}
+.hero p.lead{margin-top:1.1rem;max-width:620px;font-size:1.05rem;color:#d8e6f5;font-weight:300}
+.hero .cta{margin-top:2rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.6rem;border-radius:999px;font-weight:700;font-size:.95rem;transition:.2s}
+.btn-solid{background:var(--accent);color:var(--navy)}
+.btn-solid:hover{filter:brightness(1.08)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:3rem}
+.hstat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:1rem 1.2rem}
+.hstat .v{font-size:1.6rem;font-weight:900;color:#fff}
+.hstat .l{font-size:.82rem;color:#b9d2ea}
+
+/* ── Sections ── */
+section{padding:4rem 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{text-align:center;margin-bottom:2.6rem}
+.sec-head .kicker{color:var(--blue);font-weight:700;letter-spacing:.25em;font-size:.85rem}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;color:var(--navy);margin-top:.4rem}
+.sec-head .bar{width:56px;height:4px;background:var(--accent);margin:.9rem auto 0;border-radius:2px}
+.sec-head p{max-width:680px;margin:.9rem auto 0;color:var(--muted)}
+
+/* ── Formula ── */
+.formula{display:flex;align-items:stretch;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.fcard{flex:1 1 220px;max-width:300px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem 1.3rem;text-align:center;border-top:5px solid var(--blue)}
+.fcard.hl{border-top-color:var(--accent);transform:scale(1.03)}
+.fcard .ic{font-size:2rem}
+.fcard h3{color:var(--navy);font-size:1.08rem;margin:.5rem 0 .4rem;font-weight:700}
+.fcard p{font-size:.88rem;color:var(--muted)}
+.fop{display:flex;align-items:center;font-size:2rem;font-weight:900;color:var(--blue-light)}
+.feq{display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.feq .pill{background:var(--navy);color:#fff;font-size:1.25rem;font-weight:900;padding:.6rem 2.2rem;border-radius:999px;letter-spacing:.1em}
+
+/* ── Team ── */
+.team-grid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1rem}
+.doc{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-align:center;transition:.25s}
+.doc:hover{transform:translateY(-6px)}
+.doc .ava{height:120px;background:linear-gradient(135deg,var(--blue),var(--blue-light));display:flex;align-items:center;justify-content:center}
+.doc .ava .circ{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.doc.part .ava{background:linear-gradient(135deg,#6b7a8c,#9aa9bb)}
+.doc .body{padding:1.1rem 1rem 1.3rem}
+.doc .role{display:inline-block;background:var(--sky);color:var(--blue);font-size:.75rem;font-weight:700;padding:.15rem .7rem;border-radius:999px;margin-bottom:.5rem}
+.doc.part .role{background:#eef1f4;color:#5b6b7c}
+.doc h3{color:var(--navy);font-size:1.05rem}
+.doc p{font-size:.83rem;color:var(--muted);margin-top:.35rem}
+.team-note{margin-top:1.6rem;background:var(--sky);border-left:5px solid var(--blue);border-radius:0 var(--radius) var(--radius) 0;padding:1.1rem 1.4rem;font-size:.92rem;color:var(--navy)}
+
+/* ── Timeline ── */
+.timeline{position:relative;max-width:880px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:4px;background:var(--sky-2);border-radius:2px}
+.tl-item{position:relative;padding:0 0 2.2rem 70px}
+.tl-item .dot{position:absolute;left:8px;top:4px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;box-shadow:0 0 0 6px var(--sky)}
+.tl-item:nth-child(2) .dot{background:var(--blue-light)}
+.tl-item:nth-child(3) .dot{background:var(--navy)}
+.tl-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem 1.6rem}
+.tl-card .yr{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.15em}
+.tl-card h3{color:var(--navy);font-size:1.15rem;margin:.2rem 0 .6rem}
+.tl-card ul{list-style:none}
+.tl-card li{padding-left:1.4rem;position:relative;font-size:.92rem;color:var(--text);margin:.3rem 0}
+.tl-card li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:900}
+.tl-card .kpis{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.kpi{background:var(--sky);color:var(--navy);font-size:.78rem;font-weight:700;padding:.25rem .8rem;border-radius:999px}
+
+/* ── Law / regulation (highlighted) ── */
+#law{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff}
+#law .sec-head h2{color:#fff}
+#law .sec-head .kicker{color:#9cc7ee}
+#law .sec-head p{color:#c4d8ec}
+.law-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem}
+.law-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:1.8rem 1.6rem;backdrop-filter:blur(4px)}
+.law-card .badge{display:inline-block;background:var(--accent);color:var(--navy);font-weight:900;font-size:.78rem;padding:.2rem .9rem;border-radius:999px;letter-spacing:.08em}
+.law-card h3{font-size:1.25rem;font-weight:900;margin:.7rem 0 .3rem;color:#fff}
+.law-card .src{font-size:.78rem;color:#9cc7ee;margin-bottom:.9rem}
+.law-card p{font-size:.9rem;color:#d8e6f5}
+.law-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.86rem}
+.law-table th{text-align:left;color:#9cc7ee;font-weight:700;padding:.45rem .5rem;border-bottom:1px solid rgba(255,255,255,.25)}
+.law-table td{padding:.45rem .5rem;border-bottom:1px solid rgba(255,255,255,.10);color:#eaf2fa}
+.law-table td.pt{color:var(--accent);font-weight:900;white-space:nowrap;text-align:right}
+.law-note{margin-top:1.1rem;font-size:.82rem;color:#a8c4e0;border-left:3px solid var(--accent);padding-left:.9rem}
+.law-now{margin-top:2rem;background:rgba(240,168,48,.12);border:1px solid rgba(240,168,48,.4);border-radius:var(--radius);padding:1.4rem 1.6rem}
+.law-now h4{color:var(--accent);font-size:1.05rem;margin-bottom:.5rem}
+.law-now p{font-size:.92rem;color:#eaf2fa}
+
+/* ── Community ── */
+.com-grid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1rem}
+.com-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem 1.2rem;border-bottom:5px solid var(--blue-light);transition:.25s}
+.com-card:hover{transform:translateY(-5px);border-bottom-color:var(--accent)}
+.com-card .ic{width:56px;height:56px;border-radius:14px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin-bottom:.9rem}
+.com-card h3{color:var(--navy);font-size:1.08rem;margin-bottom:.45rem}
+.com-card p{font-size:.88rem;color:var(--muted)}
+.com-card .flow{margin-top:.8rem;font-size:.8rem;color:var(--blue);font-weight:700}
+
+/* ── Data ── */
+.data-grid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1rem;margin-bottom:2.4rem}
+.dstat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem 1.5rem;border-left:5px solid var(--blue)}
+.dstat .v{font-size:1.9rem;font-weight:900;color:var(--navy)}
+.dstat .v small{font-size:.95rem;color:var(--muted);font-weight:400}
+.dstat .l{font-size:.85rem;color:var(--muted)}
+.dstat .d{font-size:.78rem;color:var(--blue);font-weight:700;margin-top:.3rem}
+.bars{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.8rem 1.8rem}
+.bars h3{color:var(--navy);margin-bottom:1.2rem;font-size:1.1rem}
+.brow{display:grid;grid-template-columns:170px 1fr 90px;align-items:center;gap:.8rem;margin:.55rem 0;font-size:.88rem}
+.brow .track{background:var(--sky);border-radius:999px;height:14px;overflow:hidden}
+.brow .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--blue-light))}
+.brow .pct{text-align:right;color:var(--muted);font-size:.82rem}
+.brow.gold .fill{background:linear-gradient(90deg,#e09a1e,var(--accent))}
+.bars .note{margin-top:1rem;font-size:.8rem;color:var(--muted)}
+.lab-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.4rem}
+.lab-table th{text-align:left;background:var(--sky);color:var(--navy);font-weight:700;padding:.55rem .7rem;border-bottom:2px solid var(--sky-2)}
+.lab-table th.num,.lab-table td.num{text-align:right;white-space:nowrap}
+.lab-table td{padding:.5rem .7rem;border-bottom:1px solid #eef3f8;color:var(--text)}
+.lab-table tr:hover td{background:#fafcfe}
+.lab-table td .tag2{display:inline-block;background:var(--sky);color:var(--blue);font-size:.72rem;font-weight:700;padding:.05rem .55rem;border-radius:999px}
+.lab-table td.num.gold{color:#c07f10;font-weight:900}
+
+/* ── Footer ── */
+footer{background:var(--navy);color:#b9d2ea;padding:2.6rem 0 1.8rem;font-size:.85rem}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem;margin-bottom:1.8rem}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:.6rem}
+footer .fine{border-top:1px solid rgba(255,255,255,.15);padding-top:1.2rem;text-align:center;color:#7e9bbd;font-size:.78rem}
+
+@media (max-width:1000px){
+  .team-grid,.com-grid,.data-grid{grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .navlinks{display:none}
+  .fop{transform:rotate(90deg)}
+  .formula{flex-direction:column;align-items:center}
+  .brow{grid-template-columns:110px 1fr 70px}
+  .team-grid,.com-grid,.data-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar"><div class="wrap"><span>新北市三重蘆洲的地區醫療指標中心・24 小時急診不間斷</span></div></div>
+  <nav class="main">
+    <div class="logo">
+      <div class="mark"><img src="theme/logo-icon.svg" alt="宏仁醫院"></div>
+      <div>
+        <div class="name">宏仁醫院 急診醫學科</div>
+        <div class="sub">ER DEVELOPMENT ROADMAP</div>
+      </div>
+    </div>
+    <div class="navlinks">
+      <a href="#vision">願景</a>
+      <a href="#team">團隊</a>
+      <a href="#roadmap">三年藍圖</a>
+      <a href="#law">政策獎勵</a>
+      <a href="#community">社區行動</a>
+      <a href="#network">醫療網絡</a>
+      <a href="#data">營運數據</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">2026 — 2029 急診發展藍圖）</span>
+    <h1>醫療資源不足地區的急診守護者<br><span class="em">品質 × 政策 × 社區</span>，三軸驅動永續經營</h1>
+    <p class="lead">本院經衛福部公告指定為「緊急醫療資源不足地區急救責任醫院」，符合健保署「醫療資源不足地區之醫療服務提升計畫」申請資格。以「4+1」主治醫師陣容守住 24 小時急診——這不只是對社區的承諾，更是每年最高 1,500 萬元點值保障的資格核心。</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#roadmap">查看三年藍圖</a>
+      <a class="btn btn-ghost" href="#law">政策獎勵方案</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="v">24 小時</div><div class="l">全年無休急診服務（計畫資格要件）</div></div>
+      <div class="hstat"><div class="v">4 + 1</div><div class="l">專任主治 ＋ 兼任支援醫師</div></div>
+      <div class="hstat"><div class="v">900–1,500 萬</div><div class="l">年度點值保障區間（醫療服務提升計畫）</div></div>
+      <div class="hstat"><div class="v">659 人次</div><div class="l">月急診服務量（115年5月）</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ VISION / FORMULA ════ -->
+<section id="vision">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">OPERATING MODEL</div>
+      <h2>急診永續經營方程式</h2>
+      <div class="bar"></div>
+      <p>急診不是醫院的成本中心，而是結合門診口碑、政策資源與社區網絡的營運引擎。</p>
+    </div>
+    <div class="feq"><span class="pill">急診營運效益 <br> <center>||</center></span></div>
+    <div class="formula">
+      <div class="fcard">
+        <div class="ic">🏥</div>
+        <h3>門診口碑與轉銜</h3>
+        <p>急診是醫院的門面。良好的急診經驗轉化為門診回診、住院收治，建立「急診初診 → 門診續診」的雙向迴路。<strong>除既有骨科、泌尿科外，腸胃科與其他內科系的發展，更能穩定帶來急診病患來源</strong>——內科系病人是急診最大宗，門診養得越深、急診轉銜越穩。</p>
+      </div>
+      <div class="fop">＋</div>
+      <div class="fcard hl">
+        <div class="ic">⚖️</div>
+        <h3>法規與政策獎勵</h3>
+        <p><strong>醫療資源不足地區之醫療服務提升計畫</strong>點值保障（24 小時急診為核心要件，年保障 900–1,500 萬元）＋<strong>急診品質提升方案</strong>論質計酬獎勵。</p>
+      </div>
+      <div class="fop">＋</div>
+      <div class="fcard">
+        <div class="ic">🤝</div>
+        <h3>護理機構與社區行動</h3>
+        <p>與護理之家、居家護理所建立綠色後送通道，搭配社區衛教與急救訓練，穩定轉診來源並深化在地信任。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TEAM ════ -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">MEDICAL TEAM</div>
+      <h2>「4 + 1」醫師人力配置</h2>
+      <div class="bar"></div>
+      <p>四位專任主治醫師確保 24 小時排班韌性，一位兼任支援醫師補強尖峰與特殊專長時段。</p>
+    </div>
+    <div class="team-grid">
+      <div class="doc">
+        <div class="ava"><div class="circ">🩺</div></div>
+        <div class="body">
+          <span class="role">主任・專任主治</span>
+          <h3>謝豪 醫師</h3>
+          <p>急症醫學、機構住民醫療<br>主導在宅急症照護與機構後送網絡</p>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="ava"><div class="circ">🩺</div></div>
+        <div class="body">
+          <span class="role">專任主治</span>
+          <h3>關曉雯 醫師</h3>
+          <p>急症醫學、老人醫學<br>社區醫療整合</p>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="ava"><div class="circ">🩺</div></div>
+        <div class="body">
+          <span class="role">專任主治</span>
+          <h3>呂偉禎 醫師</h3>
+          <p>急症醫學<br>超音波檢查與介入治療</p>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="ava"><div class="circ">🩺</div></div>
+        <div class="body">
+          <span class="role">專任主治</span>
+          <h3>李瑋恩 醫師</h3>
+          <p>急症醫學、困難呼吸道<br>輕中度鎮靜整合</p>
+        </div>
+      </div>
+      <div class="doc part">
+        <div class="ava"><div class="circ">🩺</div></div>
+        <div class="body">
+          <span class="role">兼任主治</span>
+          <h3>林俊賢 醫師</h3>
+          <p>急症醫學<br>假日／尖峰時段支援</p>
+        </div>
+      </div>
+    </div>
+    <div class="team-note">
+      <strong>排班韌性＝計畫資格的保險：</strong>4 位專任醫師以「日班＋小夜＋大夜」三班輪替可完整覆蓋每月班表並保留休假緩衝；兼任醫師鎖定週末與連假尖峰時段，避免過勞並符合醫師勞動權益相關規範。依「醫療服務提升計畫」規定，急診室 24 小時值班醫師之執業時間與排班表為申請審查文件，<strong>保障期間若未依承諾提供服務，自事實確定之月起即喪失點值保障</strong>——「4+1」配置正是確保 365 天不開天窗的最低韌性人力。
+    </div>
+  </div>
+</section>
+
+<!-- ════ ROADMAP ════ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">3-YEAR ROADMAP</div>
+      <h2>三年發展藍圖：對接未來醫療需求</h2>
+      <div class="bar"></div>
+      <p>台灣 2026 年正式邁入超高齡社會，三重蘆洲地區高齡與慢性病急症需求將持續攀升。本藍圖以「站穩 → 加值 → 樞紐」三階段回應。</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="dot">1</div>
+        <div class="tl-card">
+          <div class="yr">第一年（2026–2027）</div>
+          <h3>站穩基本盤：計畫資格落地・品質申報・在宅急症啟動</h3>
+          <ul>
+            <li>完成「4+1」醫師到位與三班排班制度化，確保 24 小時急診零中斷（計畫資格要件）</li>
+            <li>完成「醫療服務提升計畫」申請與審查：排班表、醫事人力名冊、執行計畫書一次到位</li>
+            <li><strong>在宅急症照護（HAH）上線</strong>：以泌尿道感染、蜂窩性組織炎、肺炎三大適應症收案，建立居家／機構／急診三收案路徑與遠距生理監測</li>
+            <li>建立檢驗檢查<strong>危急值（Critical Value）追蹤</strong>機制，確保即時處置與回報</li>
+            <li>全面導入急診品質提升方案申報流程</li>
+            <li>檢傷分級稽核制度：每月檢傷與最終診斷對照審查</li>
+            <li>與鄰近 3 家護理之家簽訂後送合作備忘錄，啟動社區預防保健量能（A3 案件）盤點</li>
+          </ul>
+          <div class="kpis"><span class="kpi">計畫審查通過・點值保障入帳</span><span class="kpi">在宅急症收案上線</span><span class="kpi">月服務量 659 → 750 人次</span><span class="kpi">品質獎勵點數 +50%</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="dot">2</div>
+        <div class="tl-card">
+          <div class="yr">第二年（2027–2028）</div>
+          <h3>服務加值：在宅急症擴量與社區網絡擴張</h3>
+          <ul>
+            <li><strong>在宅急症照護（HAH）擴量</strong>：深化機構收案路徑、強化遠距視訊與生理監測平台，建立急診－居家雙向銜接常規</li>
+            <li>急診超音波（POCUS）常規化：eFAST、RUSH、超音波導引置管與神經阻斷</li>
+            <li>門診科系協同發展：除骨科、泌尿科外，推動腸胃科與內科系門診擴展，穩定急診病患來源與雙向轉銜</li>
+            <li>護理機構合作擴大至 8 家</li>
+            <li>推動<strong>疫苗接種服務</strong>（流感、肺炎鏈球菌等），結合社區與機構接種量能，同步挹注預防保健（A3）服務量</li>
+            <li>預防保健服務量（A3）較前一年成長 ≥5%，守住計畫評估指標</li>
+          </ul>
+          <div class="kpis"><span class="kpi">月服務量 750 → 850 人次</span><span class="kpi">在宅急症收案量倍增</span><span class="kpi">A3 服務量 +5%</span><span class="kpi">合作機構 8 家</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="dot">3</div>
+        <div class="tl-card">
+          <div class="yr">第三年（2028–2029）</div>
+          <h3>區域樞紐：體系化醫療與分級醫療節點</h3>
+          <ul>
+            <li><strong>體系化醫療（ER-Group）輸出</strong>：將「宏仁經驗」（24 小時急診＋在宅急症＋機構網絡的營運模式）複製至鄰近院所，如新仁 UCC</li>
+            <li>承接大醫院急診分流政策，成為三重地區分級醫療節點</li>
+            <li>建立急診後綜合照護模式（急診觀察床 → 在宅急症／居家護理銜接）</li>
+            <li>高齡友善急診認證：跌倒、譫妄、多重用藥評估常規化</li>
+            <li>急診醫師參與衛生局災難應變與大型活動醫療支援</li>
+            <li>檢討三年成果，規劃下一期擴建與人力升級（5+2 配置）</li>
+          </ul>
+          <div class="kpis"><span class="kpi">月服務量 &gt; 900 人次</span><span class="kpi">ER-Group 體系輸出</span><span class="kpi">高齡友善認證</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ LAW & REGULATION (HIGHLIGHTED) ════ -->
+<section id="law">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">POLICY &amp; REGULATION</div>
+      <h2>法規與政策獎勵：本院的雙引擎政策結構</h2>
+      <div class="bar"></div>
+      <p>本院為衛福部公告指定之「緊急醫療資源不足地區急救責任醫院」——這個身分讓 24 小時急診從成本中心變成政策保障的核心資產。掌握方案、確實申報、守住資格，是急診最乾淨、最穩定的收益來源。</p>
+    </div>
+    <div class="law-grid">
+      <div class="law-card">
+        <span class="badge">健保署・論質計酬</span>
+        <h3>全民健康保險急診品質提升方案</h3>
+        <div class="src">自民國 101 年起實施，醫院總額編列約 3 億點／年</div>
+        <p>針對急重症照護達標個案給予論質獎勵，品質指標達成即獲點數，與服務量脫鉤，是「做對的事就有收入」的代表方案。</p>
+        <table class="law-table">
+          <tr><th>獎勵項目</th><th style="text-align:right">每案點數</th></tr>
+          <tr><td>OHCA（到院前心跳停止）急救後存活出院</td><td class="pt">10,000 點</td></tr>
+          <tr><td>OHCA 存活出院且<strong>意識清醒</strong></td><td class="pt">30,000 點</td></tr>
+          <tr><td>重大外傷 2 小時內進行緊急手術</td><td class="pt">10,000 點</td></tr>
+          <tr><td>嚴重敗血症 3 小時內給予第一劑抗生素</td><td class="pt">2,000 點</td></tr>
+        </table>
+        <div class="law-note">本院實績：115 年 5 月嚴重敗血症品質照護（P4602）申報 66 案、獲 132,000 點，僅佔可申報項目之一。全面盤點外傷、OHCA 個案後，獎勵收入具成長空間。</div>
+      </div>
+      <div class="law-card">
+        <span class="badge">健保署・本院已具申請資格</span>
+        <h3>醫療資源不足地區之醫療服務提升計畫</h3>
+        <div class="src">健保署 101.5.28 公告實施・最新修訂 113.4.16（健保醫字第 1130107189 號）</div>
+        <p>本院經衛福部公告指定為<strong>「緊急醫療資源不足地區急救責任醫院」</strong>，符合本計畫申請資格。計畫以<strong>點值保障</strong>方式挹注：醫院總額一般服務部門核定浮動點數，<strong>浮動點值每點支付金額最高補至 1 元</strong>——把「打折的點值」補成「足額的給付」。</p>
+        <table class="law-table">
+          <tr><th>保障內容</th><th style="text-align:right">金額／條件</th></tr>
+          <tr><td><strong>提供 24 小時急診服務</strong>之醫院年度點值保障</td><td class="pt">900 萬～1,500 萬元</td></tr>
+          <tr><td>內・外・婦產・小兒四科門住診服務（每科專科醫師每週 ≥3 診）</td><td class="pt">資格要件</td></tr>
+          <tr><td>未滿四科者，每減少一科</td><td class="pt">保障下限 −100 萬</td></tr>
+          <tr><td>檢驗檢查報告主動通知民眾機制</td><td class="pt">資格要件</td></tr>
+          <tr><td>深入社區加強預防保健服務（A3 服務量年成長 ≥5%）</td><td class="pt">資格要件＋評估指標</td></tr>
+        </table>
+        <div class="law-note"><strong>退場條款是最大風險：</strong>保障期間未依承諾提供醫療服務（如 24 小時急診中斷），自事實確定之月起喪失保障。「4+1」醫師配置與社區行動，正是守住這筆年度最高 1,500 萬元保障的兩道防線。</div>
+      </div>
+    </div>
+    <div class="law-now">
+      <h4>📌 策略核心：點值保障是急診的「營運地板」，品質獎勵是「成長天花板」</h4>
+      <p>「醫療服務提升計畫」的點值保障（最高 1,500 萬元／年，約當每月 125 萬元）為急診墊起穩定的營運地板——相當於本院急診月收入（269 萬元）近一半的政策性挹注；「急診品質提升方案」則依照護品質論質計酬、隨量能成長。兩者疊加的政策結構意味著：<strong>24 小時急診開得越穩、品質做得越好、社區走得越深，政策收益越大</strong>。本藍圖第一年即以「計畫審查通過＋品質方案申報零漏失」為首要目標。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ COMMUNITY ════ -->
+<section id="community">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">NURSING &amp; COMMUNITY</div>
+      <h2>護理機構合作與社區行動</h2>
+      <div class="bar"></div>
+      <p>高齡社會的急診量來自社區。與護理機構建立信任的後送關係、把急救能力帶進社區，是最穩定的「轉診基礎建設」——同時，「深入社區加強預防保健」也是醫療服務提升計畫的資格要件與評估指標（A3 服務量年成長 ≥5%）：社區行動做得越深，計畫保障守得越穩。</p>
+    </div>
+    <div class="com-grid">
+      <div class="com-card">
+        <div class="ic">🛏️</div>
+        <h3>護理之家綠色通道</h3>
+        <p>與在地護理之家、長照機構簽訂合作備忘錄，住民急症直接後送本院急診，提供優先檢傷、固定窗口回報病況。</p>
+        <div class="flow">機構來電 → 急診預警 → 到院直入 → 24h 內回報</div>
+      </div>
+      <div class="com-card">
+        <div class="ic">🏠</div>
+        <h3>居家護理所聯防</h3>
+        <p>與居家護理所建立雙向轉介：居護個案急性惡化即時後送，急診治療後銜接居護追蹤，呼應在宅急症照護政策。</p>
+        <div class="flow">居護通報 → 急診處置 → 出院銜接居護</div>
+      </div>
+      <div class="com-card">
+        <div class="ic">📣</div>
+        <h3>衛教講座與預防保健</h3>
+        <p>結合里民活動辦理跌倒防治、感染症警訊、三高與多重用藥衛教，搭配成人健檢與癌症篩檢（A3 預防保健服務），導流至門診追蹤——直接累積計畫評估指標所要求的服務量成長。</p>
+        <div class="flow">社區衛教 → A3 服務量 +5% → 計畫保障續存</div>
+      </div>
+      <div class="com-card">
+        <div class="ic">🚑</div>
+        <h3>消防分隊夥伴關係</h3>
+        <p>與轄區消防分隊建立常態聯繫與個案交流，<strong>引導適當外傷病人送診本院</strong>，優化到院前資訊銜接與檢傷準備，縮短處置時間。</p>
+        <div class="flow">到院前聯繫 → 適當外傷送診 → 外傷照護量能成長</div>
+      </div>
+      <div class="com-card">
+        <div class="ic">🎓</div>
+        <h3>機構照服員培訓</h3>
+        <p>為合作護理機構照服員開設急症識別課程（敗血症警訊、跌倒後評估），提早辨識、及時後送，提升照護品質與轉診信任。</p>
+        <div class="flow">培訓認證 → 早期通報 → 預後改善</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ NETWORK ════ -->
+<section id="network">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">HOSPITAL NETWORK</div>
+      <h2>後送網絡多元化與體系化醫療</h2>
+      <div class="bar"></div>
+      <p>單一後送夥伴是營運風險。多元化的大型醫院合作網絡，既提升醫療韌性，也降低對單一院所合作的依賴成本；而成熟的營運模式，更可體系化輸出。</p>
+    </div>
+    <div class="com-grid">
+      <div class="com-card">
+        <div class="ic">🤝</div>
+        <h3>雙和醫院：維持深度合作</h3>
+        <p>持續既有重症後送與專科支援合作關係，保持轉診動線與個案回饋機制的穩定運作，作為後送網絡的基石。</p>
+        <div class="flow">既有合作 → 持續深化</div>
+      </div>
+      <div class="com-card">
+        <div class="ic">🏥</div>
+        <h3>新光・輔大：加強合作</h3>
+        <p>同步強化與新光醫院、輔大醫院等周邊大型醫院的重症後送與雙向轉診合作，建立多軌後送選項，依病況與床位即時調度。</p>
+        <div class="flow">多軌後送 → 韌性提升・風險與成本下降</div>
+      </div>
+      <div class="com-card">
+        <div class="ic">🔗</div>
+        <h3>體系化醫療（ER-Group）</h3>
+        <p>將「宏仁經驗」——24 小時急診、在宅急症照護、機構與社區網絡的整合營運模式——體系化、模組化，複製至鄰近院所（如新仁 UCC），形成區域急症照護體系。</p>
+        <div class="flow">宏仁經驗 → 模組化 → 新仁 UCC 等院所</div>
+      </div>
+    </div>
+    <div class="team-note" style="margin-top:1.6rem">
+      <strong>韌性邏輯：</strong>急診的後送能力決定收治膽量。當後送選項從一家變三家，重症收治的決策空間隨之放大；對單一院所的議約依賴下降，合作成本與中斷風險同步降低——這是急診量能成長（659 → 900+ 人次／月）背後的結構性支撐。
+    </div>
+  </div>
+</section>
+
+<!-- ════ DATA ════ -->
+<section id="data">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">OPERATION DATA</div>
+      <h2>營運數據基線（115 年 5 月）</h2>
+      <div class="bar"></div>
+      <p>以現況數據為基線，設定三年成長目標，每月追蹤、每季檢討。</p>
+    </div>
+    <div class="data-grid">
+      <div class="dstat" style="border-left-color:var(--accent)"><div class="v">NT$ 1,500<small> 萬／年</small></div><div class="l">醫療服務提升計畫點值保障上限</div><div class="d">24 小時急診＋四科服務之資格保障</div></div>
+      <div class="dstat"><div class="v">NT$ 269<small> 萬</small></div><div class="l">月急診總收入</div><div class="d">3 年目標：400 萬／月</div></div>
+      <div class="dstat"><div class="v">659<small> 人次</small></div><div class="l">月急診就診量</div><div class="d">3 年目標：&gt;900 人次／月</div></div>
+      <div class="dstat"><div class="v">NT$ 4,085</div><div class="l">每人次平均收入（現況）</div><div class="d">3 年目標：NT$ 4,500／人次</div></div>
+      <div class="dstat"><div class="v">13.2<small> 萬點</small></div><div class="l">品質獎勵（僅敗血症 P4602）</div><div class="d">全項申報後具倍增空間</div></div>
+    </div>
+    <div class="bars">
+      <h3>收入結構分析（115 年 5 月）</h3>
+      <div class="brow"><span>診察／檢傷／掛號費</span><div class="track"><div class="fill" style="width:27.5%"></div></div><span class="pct">27.5%</span></div>
+      <div class="brow"><span>檢驗（Lab）</span><div class="track"><div class="fill" style="width:20.9%"></div></div><span class="pct">20.9%</span></div>
+      <div class="brow"><span>電腦斷層（CT）</span><div class="track"><div class="fill" style="width:17.2%"></div></div><span class="pct">17.2%</span></div>
+      <div class="brow"><span>處置／治療</span><div class="track"><div class="fill" style="width:8.6%"></div></div><span class="pct">8.6%</span></div>
+      <div class="brow"><span>X 光</span><div class="track"><div class="fill" style="width:6.0%"></div></div><span class="pct">6.0%</span></div>
+      <div class="brow gold"><span>品質獎勵（P-code）</span><div class="track"><div class="fill" style="width:5.0%"></div></div><span class="pct">5.0%</span></div>
+      <div class="brow"><span>超音波</span><div class="track"><div class="fill" style="width:1.6%"></div></div><span class="pct">1.6%</span></div>
+      <div class="brow"><span>其他</span><div class="track"><div class="fill" style="width:13.2%"></div></div><span class="pct">13.2%</span></div>
+      <div class="note">※ 金色項目「品質獎勵」為本藍圖第一年重點成長引擎：透過全面申報急診品質提升方案各項指標，目標佔比由 5% 提升至 10% 以上。超音波（POCUS）為第二年成長引擎。</div>
+    </div>
+    <div class="bars" style="margin-top:1.6rem">
+      <h3>檢驗項目深度分析（115 年 5 月・檢驗收入 NT$ 563,614，佔總收入 20.9%）</h3>
+      <table class="lab-table">
+        <tr><th>排名</th><th>檢驗項目</th><th class="num">數量</th><th class="num">收入（NT$）</th><th>結構特性</th></tr>
+        <tr><td>1</td><td>血液培養（Blood culture）</td><td class="num">245</td><td class="num gold">93,100</td><td><span class="tag2">敗血症組套</span> 每組 380 元、培養基成本低；與品質方案抗生素指標直接連動</td></tr>
+        <tr><td>2</td><td>CRP（免疫比濁法）</td><td class="num">190</td><td class="num gold">62,436</td><td><span class="tag2">感染症評估</span> 全自動分析、試劑成本極低</td></tr>
+        <tr><td>3</td><td>CBC</td><td class="num">240</td><td class="num gold">57,408</td><td><span class="tag2">常規工作馬</span> 全自動、邊際成本趨近於零</td></tr>
+        <tr><td>4</td><td>Troponin I</td><td class="num">78</td><td class="num">41,688</td><td><span class="tag2">高單價</span> 每件 534 元，常規檢驗中單價最高之一</td></tr>
+        <tr><td>5</td><td>血液氣體分析（Blood gas）</td><td class="num">160</td><td class="num">31,940</td><td><span class="tag2">重症必備</span> 高量能、卡匣成本適中</td></tr>
+        <tr><td>6</td><td>ProBNP</td><td class="num">35</td><td class="num">28,000</td><td><span class="tag2">最高單價</span> 每件 800 元，心衰竭評估</td></tr>
+        <tr><td>7</td><td>乳酸（Lactate）</td><td class="num">93</td><td class="num">25,029</td><td><span class="tag2">敗血症組套</span> 每件 269 元、自動化，敗血症監測核心</td></tr>
+        <tr><td>8</td><td>尿液培養（Urine culture）</td><td class="num">106</td><td class="num">21,200</td><td><span class="tag2">感染症評估</span> 每件 200 元，泌尿道感染確診依據</td></tr>
+      </table>
+      <div class="note" style="margin-top:1.1rem">
+        <strong>結構觀察：</strong><br>
+        ① <strong>生化群組是安靜的工作馬</strong>——Na／K／Creatinine／BUN／GOT／GPT／Bilirubin 每項僅 48–60 元，但各 150–240 件、合計約 8 萬元，邊際成本極低。<br>
+        ② <strong>感染症檢驗是本院檢驗收入的主軸</strong>——血液培養＋CRP＋乳酸＋尿液培養合計逾 20 萬元（檢驗收入 36%），與機構住民及高齡病人的感染症型態（泌尿道感染、肺炎、蜂窩性組織炎）高度吻合，<strong>正是在宅急症照護三大適應症的檢驗基礎</strong>：HAH 收案量成長將直接帶動此群組。<br>
+        ③ <strong>流感快篩具季節性貢獻</strong>——流感 A／B 抗原 61 件，流行季節量能可預期放大。<br>
+        ④ <strong>單位數量極低的項目不值得最佳化</strong>——關節液分析、血氨、滲透壓等個位數件量項目，維持臨床必要即可。<br>
+        ⑤ <strong>成本欄目前空白</strong>——申報檔之成本欄未填，真實毛利需向財務調閱試劑成本後方能精算；惟台灣健保檢驗給付對自動化高通量項目而言屬結構性正毛利。<br>
+        ⑥ <strong>危急值（Critical Value）追蹤機制</strong>可與檢驗流程數位化同步建置，確保異常結果即時處置回報，同步提升病人安全與民眾滿意度評估指標。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>宏仁醫院 急診醫學科</h4>
+        <p>地區醫療指標中心 <br> 24 小時急診不間斷</p>
+      </div>
+      <div>
+        <h4>政策資源連結</h4>
+        <p><a style="color:#9cc7ee" href="https://www.nhi.gov.tw/" target="_blank">衛福部中央健康保險署</a><br>
+        <a style="color:#9cc7ee" href="https://www.mohw.gov.tw/" target="_blank">衛生福利部</a><br>
+        <a style="color:#9cc7ee" href="https://www.hrh.com.tw/" target="_blank">宏仁醫院官方網站</a><br>
+        <a style="color:#9cc7ee" href="https://ishidelue.github.io/hrh_hah/" target="_blank">宏仁醫院急診 HAH 計畫</a></p>
+      </div>
+      <div>
+        <h4>關於本網站</h4>
+        <p>本網站為急診醫學科三年發展藍圖之內部網站，數據與計畫內容僅供討論使用，非正式對外資訊。</p>
+      </div>
+    </div>
+    <div class="fine">© 2026 宏仁醫院 急診醫學科發展藍圖</div>
+  </div>
+</footer>
+
+</body>
+</html>

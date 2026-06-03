@@ -1,0 +1,193 @@
+/* ═══════════════════════════════════════════════════════════════
+   宏仁醫院 急診醫學科 — Design System / Theme Stylesheet
+   Extracted from the ER Development Roadmap demo site (index.html)
+   Language: Traditional Chinese (zh-Hant-TW)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Design tokens ───────────────────────────────────────── */
+:root{
+  /* Brand blues (site palette, harmonized with hrh.com.tw) */
+  --navy:#0d2c54;        /* primary dark — headers, footer, emphasis sections */
+  --navy-2:#123a6d;      /* navy gradient partner */
+  --blue:#1a5fa8;        /* primary action blue — links, kickers, borders */
+  --blue-light:#3d85c6;  /* secondary blue — gradients, fills */
+  --sky:#e8f1f9;         /* light blue tint — chips, hover, icon bg */
+  --sky-2:#d3e4f3;       /* light blue line — tracks, table borders */
+  /* Accent */
+  --accent:#f0a830;      /* gold — CTAs, highlights, KPI emphasis */
+  /* Neutrals */
+  --text:#22303f;        /* body text */
+  --muted:#5b6b7c;       /* secondary text */
+  --white:#ffffff;
+  /* Official logo colors (from hrh.com.tw logo.svg — do not restyle the logo) */
+  --logo-blue:#1D2088;
+  --logo-red:#E60012;
+  --logo-name-blue:#1A3F74; /* hospital name text in full logo */
+  --logo-gray:#7F7F7F;      /* latin text in full logo */
+  /* Shape & elevation */
+  --radius:14px;
+  --shadow:0 6px 24px rgba(13,44,84,.10);
+}
+
+/* ── 2. Base ────────────────────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC',"Microsoft JhengHei",sans-serif;color:var(--text);background:#f6f9fc;line-height:1.75}
+img{max-width:100%}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 1.25rem}
+
+/* ── 3. Header / nav (single-line) ──────────────────────────── */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(13,44,84,.08)}
+.topbar{background:var(--navy);color:#cfe0f2;font-size:.8rem;padding:.35rem 0}
+.topbar .wrap{display:flex;justify-content:space-between}
+nav.main{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.25rem;max-width:1140px;margin:0 auto;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:.65rem;flex-shrink:0}
+.logo .mark{width:58px;height:46px;overflow:hidden;flex-shrink:0}
+.logo .mark img{height:46px;width:auto;max-width:none;display:block}
+.logo .name{font-weight:900;color:var(--navy);font-size:1.08rem;letter-spacing:.04em;white-space:nowrap}
+.logo .sub{font-size:.68rem;color:var(--muted);letter-spacing:.14em;white-space:nowrap}
+.navlinks{display:flex;gap:.1rem;flex-wrap:nowrap;white-space:nowrap}
+.navlinks a{padding:.45rem .6rem;border-radius:8px;color:var(--navy);font-weight:500;font-size:.88rem}
+.navlinks a:hover{background:var(--sky)}
+
+/* ── 4. Hero (navy gradient + decorative circles) ───────────── */
+.hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 45%,var(--blue) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:480px;height:480px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero::before{content:"";position:absolute;right:60px;bottom:-180px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero .wrap{padding:4.5rem 1.25rem 4rem;position:relative;z-index:1}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:.3rem 1rem;border-radius:999px;font-size:.85rem;letter-spacing:.12em;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:900;letter-spacing:.04em;line-height:1.3}
+.hero h1 .em{color:#9cc7ee}
+.hero p.lead{margin-top:1.1rem;max-width:620px;font-size:1.05rem;color:#d8e6f5;font-weight:300}
+.hero .cta{margin-top:2rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.6rem;border-radius:999px;font-weight:700;font-size:.95rem;transition:.2s}
+.btn-solid{background:var(--accent);color:var(--navy)}
+.btn-solid:hover{filter:brightness(1.08)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:3rem}
+.hstat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:1rem 1.2rem}
+.hstat .v{font-size:1.6rem;font-weight:900;color:#fff}
+.hstat .l{font-size:.82rem;color:#b9d2ea}
+
+/* ── 5. Sections & headings ─────────────────────────────────── */
+section{padding:4rem 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{text-align:center;margin-bottom:2.6rem}
+.sec-head .kicker{color:var(--blue);font-weight:700;letter-spacing:.25em;font-size:.85rem}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;color:var(--navy);margin-top:.4rem}
+.sec-head .bar{width:56px;height:4px;background:var(--accent);margin:.9rem auto 0;border-radius:2px}
+.sec-head p{max-width:680px;margin:.9rem auto 0;color:var(--muted)}
+
+/* ── 6. Formula cards (A = B + C + D visual equation) ───────── */
+.formula{display:flex;align-items:stretch;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.fcard{flex:1 1 220px;max-width:300px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem 1.3rem;text-align:center;border-top:5px solid var(--blue)}
+.fcard.hl{border-top-color:var(--accent);transform:scale(1.03)}
+.fcard .ic{font-size:2rem}
+.fcard h3{color:var(--navy);font-size:1.08rem;margin:.5rem 0 .4rem;font-weight:700}
+.fcard p{font-size:.88rem;color:var(--muted)}
+.fop{display:flex;align-items:center;font-size:2rem;font-weight:900;color:var(--blue-light)}
+.feq{display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.feq .pill{background:var(--navy);color:#fff;font-size:1.25rem;font-weight:900;padding:.6rem 2.2rem;border-radius:999px;letter-spacing:.1em}
+
+/* ── 7. People cards (single-row grid) ──────────────────────── */
+.team-grid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1rem}
+.doc{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-align:center;transition:.25s}
+.doc:hover{transform:translateY(-6px)}
+.doc .ava{height:120px;background:linear-gradient(135deg,var(--blue),var(--blue-light));display:flex;align-items:center;justify-content:center}
+.doc .ava .circ{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.doc.part .ava{background:linear-gradient(135deg,#6b7a8c,#9aa9bb)} /* muted = part-time */
+.doc .body{padding:1.1rem 1rem 1.3rem}
+.doc .role{display:inline-block;background:var(--sky);color:var(--blue);font-size:.75rem;font-weight:700;padding:.15rem .7rem;border-radius:999px;margin-bottom:.5rem}
+.doc.part .role{background:#eef1f4;color:#5b6b7c}
+.doc h3{color:var(--navy);font-size:1.05rem}
+.doc p{font-size:.83rem;color:var(--muted);margin-top:.35rem}
+.team-note{margin-top:1.6rem;background:var(--sky);border-left:5px solid var(--blue);border-radius:0 var(--radius) var(--radius) 0;padding:1.1rem 1.4rem;font-size:.92rem;color:var(--navy)}
+
+/* ── 8. Timeline (vertical, numbered dots) ──────────────────── */
+.timeline{position:relative;max-width:880px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:4px;background:var(--sky-2);border-radius:2px}
+.tl-item{position:relative;padding:0 0 2.2rem 70px}
+.tl-item .dot{position:absolute;left:8px;top:4px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;box-shadow:0 0 0 6px var(--sky)}
+.tl-item:nth-child(2) .dot{background:var(--blue-light)}
+.tl-item:nth-child(3) .dot{background:var(--navy)}
+.tl-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem 1.6rem}
+.tl-card .yr{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.15em}
+.tl-card h3{color:var(--navy);font-size:1.15rem;margin:.2rem 0 .6rem}
+.tl-card ul{list-style:none}
+.tl-card li{padding-left:1.4rem;position:relative;font-size:.92rem;color:var(--text);margin:.3rem 0}
+.tl-card li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:900}
+.tl-card .kpis{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.kpi{background:var(--sky);color:var(--navy);font-size:.78rem;font-weight:700;padding:.25rem .8rem;border-radius:999px}
+
+/* ── 9. Dark emphasis section (policy / law) ────────────────── */
+.sec-dark{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff}
+.sec-dark .sec-head h2{color:#fff}
+.sec-dark .sec-head .kicker{color:#9cc7ee}
+.sec-dark .sec-head p{color:#c4d8ec}
+.law-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem}
+.law-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:1.8rem 1.6rem;backdrop-filter:blur(4px)}
+.law-card .badge{display:inline-block;background:var(--accent);color:var(--navy);font-weight:900;font-size:.78rem;padding:.2rem .9rem;border-radius:999px;letter-spacing:.08em}
+.law-card h3{font-size:1.25rem;font-weight:900;margin:.7rem 0 .3rem;color:#fff}
+.law-card .src{font-size:.78rem;color:#9cc7ee;margin-bottom:.9rem}
+.law-card p{font-size:.9rem;color:#d8e6f5}
+.law-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.86rem}
+.law-table th{text-align:left;color:#9cc7ee;font-weight:700;padding:.45rem .5rem;border-bottom:1px solid rgba(255,255,255,.25)}
+.law-table td{padding:.45rem .5rem;border-bottom:1px solid rgba(255,255,255,.10);color:#eaf2fa}
+.law-table td.pt{color:var(--accent);font-weight:900;white-space:nowrap;text-align:right}
+.law-note{margin-top:1.1rem;font-size:.82rem;color:#a8c4e0;border-left:3px solid var(--accent);padding-left:.9rem}
+.law-now{margin-top:2rem;background:rgba(240,168,48,.12);border:1px solid rgba(240,168,48,.4);border-radius:var(--radius);padding:1.4rem 1.6rem}
+.law-now h4{color:var(--accent);font-size:1.05rem;margin-bottom:.5rem}
+.law-now p{font-size:.92rem;color:#eaf2fa}
+
+/* ── 10. Feature cards (community / network, single-row) ────── */
+.com-grid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1rem}
+.com-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem 1.2rem;border-bottom:5px solid var(--blue-light);transition:.25s}
+.com-card:hover{transform:translateY(-5px);border-bottom-color:var(--accent)}
+.com-card .ic{width:56px;height:56px;border-radius:14px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin-bottom:.9rem}
+.com-card h3{color:var(--navy);font-size:1.08rem;margin-bottom:.45rem}
+.com-card p{font-size:.88rem;color:var(--muted)}
+.com-card .flow{margin-top:.8rem;font-size:.8rem;color:var(--blue);font-weight:700}
+
+/* ── 11. Data: stat cards, CSS bar chart, light table ───────── */
+.data-grid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1rem;margin-bottom:2.4rem}
+.dstat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem 1.5rem;border-left:5px solid var(--blue)}
+.dstat .v{font-size:1.9rem;font-weight:900;color:var(--navy)}
+.dstat .v small{font-size:.95rem;color:var(--muted);font-weight:400}
+.dstat .l{font-size:.85rem;color:var(--muted)}
+.dstat .d{font-size:.78rem;color:var(--blue);font-weight:700;margin-top:.3rem}
+.bars{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.8rem 1.8rem}
+.bars h3{color:var(--navy);margin-bottom:1.2rem;font-size:1.1rem}
+.brow{display:grid;grid-template-columns:170px 1fr 90px;align-items:center;gap:.8rem;margin:.55rem 0;font-size:.88rem}
+.brow .track{background:var(--sky);border-radius:999px;height:14px;overflow:hidden}
+.brow .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--blue-light))}
+.brow .pct{text-align:right;color:var(--muted);font-size:.82rem}
+.brow.gold .fill{background:linear-gradient(90deg,#e09a1e,var(--accent))} /* highlight row */
+.bars .note{margin-top:1rem;font-size:.8rem;color:var(--muted)}
+.lab-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.4rem}
+.lab-table th{text-align:left;background:var(--sky);color:var(--navy);font-weight:700;padding:.55rem .7rem;border-bottom:2px solid var(--sky-2)}
+.lab-table th.num,.lab-table td.num{text-align:right;white-space:nowrap}
+.lab-table td{padding:.5rem .7rem;border-bottom:1px solid #eef3f8;color:var(--text)}
+.lab-table tr:hover td{background:#fafcfe}
+.lab-table td .tag2{display:inline-block;background:var(--sky);color:var(--blue);font-size:.72rem;font-weight:700;padding:.05rem .55rem;border-radius:999px}
+.lab-table td.num.gold{color:#c07f10;font-weight:900}
+
+/* ── 12. Footer ─────────────────────────────────────────────── */
+footer{background:var(--navy);color:#b9d2ea;padding:2.6rem 0 1.8rem;font-size:.85rem}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem;margin-bottom:1.8rem}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:.6rem}
+footer .fine{border-top:1px solid rgba(255,255,255,.15);padding-top:1.2rem;text-align:center;color:#7e9bbd;font-size:.78rem}
+footer a{color:#9cc7ee}
+
+/* ── 13. Responsive ─────────────────────────────────────────── */
+@media (max-width:1000px){
+  .team-grid,.com-grid,.data-grid{grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .navlinks{display:none}
+  .fop{transform:rotate(90deg)}
+  .formula{flex-direction:column;align-items:center}
+  .brow{grid-template-columns:110px 1fr 70px}
+  .team-grid,.com-grid,.data-grid{grid-template-columns:1fr}
+}
